@@ -1,6 +1,6 @@
 ## How does Android communicate with the REST server?
 
-The Android app uses Retrofit2 library along with OkHttp3 to communicate with the REST server.  OkHttp3 for the HTTP transport protocol and Retrofit2 for easy API definition/calls/responses. Please visit Retrofit's documentation for more information about their library. https://square.github.io/retrofit/
+The Android app uses [Retrofit2](https://square.github.io/retrofit/) library along with [OkHttp3](http://square.github.io/okhttp/) to communicate with the REST server.  OkHttp3 for the HTTP transport protocol and Retrofit2 for easy API definition/calls/responses. Please visit Retrofit's documentation for more information about their library.
 
 ## What format does the REST server use to communicate with the Android device?
 
@@ -8,7 +8,7 @@ The REST server uses the JSON format to deliver data. Endpoints with the line `$
 
 ## How does the Android code convert the JSON responses into a class?
 
-The Android code automatically converts the JSON formatted response into the appropriate class, thanks to the Jackson Converter library being used by the base Retrofit client class `com.example.acme.kazoo.server.retrofit.BasicRetrofitClient` in the `getDefaultAdapterBuilder()` method. The various Jackson Converter options being used are listed out there as well in the `.addConverterFactory()` statement.
+The Android code automatically converts the JSON formatted response into the appropriate class, thanks to the [Jackson Converter](https://github.com/square/retrofit/tree/master/retrofit-converters/jackson) library being used by the base Retrofit client class `com.example.acme.kazoo.server.retrofit.BasicRetrofitClient` in the `getDefaultAdapterBuilder()` method. The various Jackson Converter options being used are listed out there as well in the `.addConverterFactory()` statement.
 
 ## How do we concatenate the endpoint with the REST server URL?
 
