@@ -20,14 +20,7 @@ Extend the `com.example.acme.kazoo.server.AcmeServerAPI` with your endpoint defi
 
 ## How should I call my REST server API endpoints once they have been defined in AcmeServerAPI?
 
-{WORK IN PROGRESS: writing code to help with explanation}
-```
-BroadwayRetrofitClient<AcmeServerAPI> http = (m_act.mService!=null && m_act.mBound)
-        ? m_act.mService.getProcessor().getDataClient() : null;
-if( http != null )
-{}
-```
-
+AcmeLabs works with the endpoint defined in the `APIEndpoints` actor on the PHP side. The `com.example.acme.kazoo.service.KazooService` maintains the `com.example.acme.kazoo.service.ServiceActionProcessor` as a singleton so that any activity or fragment can call the KazooService without having to recreate a Retrofit client every time an endpoint needs to be called.  The `sendWifiInfoButton()` in `com.example.acme.kazoo.ui.MainActivity` demonstrates how one might call an endpoint with the KazooService and processor.  The `com.example.acme.kazoo.service.ServiceActionProcessor#sendWifiInformation` creates a background thread in order to execute the task that will talk to the server endpoint since doing so on the Main thread would cause a [NetworkOnMainThreadException](https://developer.android.com/reference/android/os/NetworkOnMainThreadException.html).  The nested class `com.example.acme.kazoo.service.ServiceActionProcessor.SendWifiInfoTask` defines the actual calling of the endpoint and even demonstrates handling for `ServerUnauthorizedException`.
 
 
 
